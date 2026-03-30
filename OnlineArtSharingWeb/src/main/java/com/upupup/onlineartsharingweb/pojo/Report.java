@@ -64,6 +64,12 @@ public class Report implements Serializable {
     private String content;
 
     /**
+     * 侵权举报时的权属说明或证据线索
+     */
+    @TableField("evidence_info")
+    private String evidenceInfo;
+
+    /**
      * 处理状态(0待处理 / 1已处理 / 2忽略)
      */
     @TableField("status")
@@ -74,6 +80,18 @@ public class Report implements Serializable {
      */
     @TableField("admin_id")
     private Long adminId;
+
+    /**
+     * 管理员处理备注
+     */
+    @TableField("process_remark")
+    private String processRemark;
+
+    /**
+     * 举报处理时间
+     */
+    @TableField("processed_time")
+    private LocalDateTime processedTime;
 
     /**
      * 举报时间

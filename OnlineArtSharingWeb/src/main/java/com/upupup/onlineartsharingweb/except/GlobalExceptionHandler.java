@@ -1,29 +1,58 @@
 package com.upupup.onlineartsharingweb.except;
 
+import com.upupup.onlineartsharingweb.enums.ResultCode;
 import com.upupup.onlineartsharingweb.utils.Result;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     // 业务异常
+/**
+ * 作用：处理handleBusinessException相关逻辑。
+ * 输入：e。
+ * 输出：ResponseEntity<Result<String>> 类型结果。
+ */
     @ExceptionHandler(BusinessException.class)
-    public Result<String> handleBusinessException(BusinessException e){
-        return Result.error(e.getCode(),e.getMessage());
+    public ResponseEntity<Result<String>> handleBusinessException(BusinessException e){
+        HttpStatus status = ExceptionStatusResolver.resolve(e.getCode());
+        if (status.is5xxServerError()) {
+            log.error("business exception", e);
+        } else {
+            log.warn("business exception: code={}, message={}", e.getCode(), e.getMessage());
+        }
+        return ResponseEntity.status(status).body(Result.error(e.getCode(), e.getMessage()));
     }
 
-    // 运行时异常
-    @ExceptionHandler(RuntimeException.class)
-    public Result<String> handleRuntimeException(RuntimeException e){
-        e.printStackTrace();
-        return Result.error(500,e.getMessage());
+    @ExceptionHandler({
+            MethodArgumentTypeMismatchException.class,
+            MissingServletRequestParameterException.class,
+            HttpMessageNotReadableException.class,
+            IllegalArgumentException.class
+    })
+    public ResponseEntity<Result<String>> handleBadRequestException(Exception e) {
+        log.warn("bad request: {}", e.getMessage());
+        return ResponseEntity.badRequest().body(Result.error(ResultCode.PARAM_ERROR, "请求参数不合法"));
     }
 
-    // 其他异常
+/**
+ * 作用：处理handleException相关逻辑。
+ * 输入：e。
+ * 输出：ResponseEntity<Result<String>> 类型结果。
+ */
     @ExceptionHandler(Exception.class)
-    public Result<String> handleException(Exception e){
-        e.printStackTrace();
-        return Result.error(500,"系统异常");
+    public ResponseEntity<Result<String>> handleException(Exception e){
+        log.error("unhandled exception", e);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(Result.error(ResultCode.SERVER_ERROR, "系统异常"));
     }
 }

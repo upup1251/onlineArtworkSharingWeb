@@ -11,20 +11,23 @@ public class NotificationDto {
 
     private Byte actionType;
     private Byte targetType;
+    private String title;
 
+    private Long senderId;
     private String senderName;
     private String senderAvatar;
 
+    private Long relatedCommentId;
+    private String relatedCommentContent;
+    private Long relatedCommentAuthorId;
+    private String relatedCommentAuthorName;
 
-    // 如果是回复他人的评论
-    private Long replyUserId;        // 被回复的人
-    private String replyUserName;    // 被回复的人名字
-    private String replyContent;     // 被回复的评论内容
-
-    // 相关作品内容
     private Long targetId;
-    private String targetTitle; // 比如作品标题
-    private String targetCoverName; // 作品封面
+    private String targetTitle;
+    private Long targetCoverResourceId;
+    private String targetCoverFileName;
+    private Byte targetArtworkType;
+    private Integer targetArtworkStatus;
 
     private String content;
 

@@ -24,21 +24,41 @@ public class UserFollowController {
     @Autowired
     private UserFollowServiceImpl userFollowService;
 
+/**
+ * 作用：新增关注relationship。
+ * 输入：id（主键ID）。
+ * 输出：统一结果对象。
+ */
     @PostMapping("/{id}")
     public Result<String> addFollowRelationship(@PathVariable Long id){
         return userFollowService.addFollowRelationship(id);
     }
 
+/**
+ * 作用：删除关注relationship。
+ * 输入：id（主键ID）。
+ * 输出：统一结果对象。
+ */
     @DeleteMapping("/{id}")
     public Result<String> deleteFollowRelationship(@PathVariable Long id){
         return userFollowService.deleteFollowRelationship(id);
     }
 
+/**
+ * 作用：选择followed用户。
+ * 输入：无。
+ * 输出：列表数据。
+ */
     @GetMapping("/followed")
     public List<User> selectFollowedUser(){
         return userFollowService.selectFollowedUser();
     }
 
+/**
+ * 作用：选择关注者用户。
+ * 输入：无。
+ * 输出：列表数据。
+ */
     @GetMapping("/follower")
     public List<User> selectFollowerUser(){
         return userFollowService.selectFollowerUser();

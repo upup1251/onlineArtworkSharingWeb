@@ -27,6 +27,11 @@ public class CategoryController {
     CategoryServiceImpl categoryService;
 
     // 获取所有分类
+/**
+ * 作用：获取all分类。
+ * 输入：无。
+ * 输出：统一结果对象。
+ */
     @GetMapping
     public Result<List<Category>> getAllCategories(){
         return Result.success(
@@ -35,6 +40,11 @@ public class CategoryController {
     }
 
     // 通过分类id获取其名称
+/**
+ * 作用：获取分类name。
+ * 输入：id（主键ID）。
+ * 输出：统一结果对象。
+ */
     @GetMapping("name/{id}")
     public Result<Category> getCategoriesName(@PathVariable Long id){
         return Result.success(categoryService.getNameByCategorieyId(id));

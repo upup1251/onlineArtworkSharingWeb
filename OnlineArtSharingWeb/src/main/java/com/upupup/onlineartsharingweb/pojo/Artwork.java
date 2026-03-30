@@ -1,6 +1,7 @@
 package com.upupup.onlineartsharingweb.pojo;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.upupup.onlineartsharingweb.dto.ArtworkDuplicateCandidateDto;
 import com.upupup.onlineartsharingweb.enums.ArtworkStatus;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,6 +9,7 @@ import lombok.ToString;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * <p>
@@ -60,6 +62,12 @@ public class Artwork implements Serializable {
      */
     @TableField("visibility")
     private Byte visibility;
+
+    /**
+     * 版权声明（0原创 / 1二创或临摹 / 2授权转载 / 3禁止商用）
+     */
+    @TableField("copyright_type")
+    private Byte copyrightType;
 
     /**
      * 作者用户ID
@@ -124,4 +132,22 @@ public class Artwork implements Serializable {
     @TableField("is_deleted")
     @TableLogic
     private Byte isDeleted;
+
+    @TableField(exist = false)
+    private String recommendReason;
+
+    @TableField(exist = false)
+    private Integer duplicateCandidateCount;
+
+    @TableField(exist = false)
+    private String duplicateCandidateSummary;
+
+    @TableField(exist = false)
+    private List<ArtworkDuplicateCandidateDto> duplicateCandidates;
+
+    @TableField(exist = false)
+    private Boolean reportRemoved;
+
+    @TableField(exist = false)
+    private Double coverAspectRatio;
 }

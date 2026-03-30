@@ -1,6 +1,8 @@
 package com.upupup.onlineartsharingweb.service;
 
 import com.upupup.onlineartsharingweb.dto.LoginDTO;
+import com.upupup.onlineartsharingweb.dto.CreatorDashboardDto;
+import com.upupup.onlineartsharingweb.dto.PageResult;
 import com.upupup.onlineartsharingweb.pojo.Artwork;
 import com.upupup.onlineartsharingweb.pojo.User;
 import com.baomidou.mybatisplus.extension.service.IService;
@@ -51,14 +53,24 @@ public interface IUserService extends IService<User> {
     // 取关用户
     void delFollowed(Long id);
     // 获取关注列表
-    List<User> getAllFolloweds();
+    PageResult<User> getAllFolloweds(long page, long pageSize);
     // 获取粉丝列表
-    List<User> getAllFollowers();
+    PageResult<User> getAllFollowers(long page, long pageSize);
 
     // 获取用户作品
-    List<Artwork> getUserArtworks();
+    PageResult<Artwork> getUserArtworks(long page, long pageSize);
+    // 获取指定用户作品
+    PageResult<Artwork> getUserArtworksByUserId(Long userId, long page, long pageSize);
     // 获取用户点赞作品
-    List<Artwork> getUserLikeArtworks();
+    PageResult<Artwork> getUserLikeArtworks(long page, long pageSize);
     // 获取用户收藏作品
-    List<Artwork> getUserFavoriteArtworks();
+    PageResult<Artwork> getUserFavoriteArtworks(long page, long pageSize);
+    // 获取用户浏览记录作品
+    PageResult<Artwork> getUserViewedArtworks(long page, long pageSize);
+
+    PageResult<User> searchUsersByKeyword(String keyword, long page, long pageSize);
+
+    List<User> getUserSummariesByIds(List<Long> userIds);
+
+    CreatorDashboardDto getCreatorDashboard();
 }

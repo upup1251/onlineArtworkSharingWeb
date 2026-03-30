@@ -26,6 +26,11 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
     @Autowired
     CategoryMapper categoryMapper;
 
+/**
+ * 作用：获取all分类。
+ * 输入：无。
+ * 输出：列表数据。
+ */
     @Override
     public List<Category> getAllCategories() {
         List<Category> categories = categoryMapper.selectList(
@@ -37,6 +42,11 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
         return categories;
     }
 
+/**
+ * 作用：获取name按条件categorieyID。
+ * 输入：id（主键ID）。
+ * 输出：Category 类型结果。
+ */
     @Override
     public Category getNameByCategorieyId(Long id) {
         Category category = categoryMapper.selectById(id);

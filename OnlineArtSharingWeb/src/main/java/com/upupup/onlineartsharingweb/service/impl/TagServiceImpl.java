@@ -32,10 +32,20 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag> implements ITagS
     @Autowired
     TagMapper tagMapper;
 
+/**
+ * 作用：获取all标签。
+ * 输入：无。
+ * 输出：列表数据。
+ */
     @Override
     public List<Tag> getAllTags() {
         return tagMapper.selectList(new QueryWrapper<Tag>());
     }
+/**
+ * 作用：获取标签按条件name。
+ * 输入：name。
+ * 输出：列表数据。
+ */
     @Override
     public List<Tag> getTagByName(String name){
        return tagMapper.selectList(
@@ -44,6 +54,11 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag> implements ITagS
        );
     }
 
+/**
+ * 作用：新增标签。
+ * 输入：tag。
+ * 输出：Long 类型结果。
+ */
     @Override
     public Long addTag(@RequestBody Tag tag){
         tag.setId(null);
@@ -61,6 +76,11 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag> implements ITagS
         return tag.getId();
     }
 
+/**
+ * 作用：新增标签use数量。
+ * 输入：id（主键ID）。
+ * 输出：无返回值。
+ */
     @Override
     public void addTagUseCount(Long id) {
         int changedLines = tagMapper.update(

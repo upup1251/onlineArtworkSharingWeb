@@ -52,6 +52,24 @@ public class ArtworkResource implements Serializable {
     private String resourceUrl;
 
     /**
+     * 文件SHA-256摘要，用于版权留证和疑似侵权比对
+     */
+    @TableField("file_hash")
+    private String fileHash;
+
+    /**
+     * 资源原始宽度
+     */
+    @TableField("media_width")
+    private Integer mediaWidth;
+
+    /**
+     * 资源原始高度
+     */
+    @TableField("media_height")
+    private Integer mediaHeight;
+
+    /**
      * 排序序号（多图时的展示顺序）
      */
     @TableField("sort_order")

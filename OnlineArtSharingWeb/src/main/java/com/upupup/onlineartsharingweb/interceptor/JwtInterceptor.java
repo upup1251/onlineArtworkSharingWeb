@@ -1,17 +1,22 @@
 package com.upupup.onlineartsharingweb.interceptor;
 
+import com.upupup.onlineartsharingweb.enums.ResultCode;
+import com.upupup.onlineartsharingweb.except.BusinessException;
+import com.upupup.onlineartsharingweb.mapper.UserMapper;
 import com.upupup.onlineartsharingweb.pojo.User;
 import com.upupup.onlineartsharingweb.utils.JwtUtil;
 import com.upupup.onlineartsharingweb.utils.UserContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-import java.lang.constant.Constable;
-
 @Component
 public class JwtInterceptor implements HandlerInterceptor {
+    @Autowired
+    private UserMapper userMapper;
+
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         // 放行预检请求
@@ -30,6 +35,13 @@ public class JwtInterceptor implements HandlerInterceptor {
         Long userID = JwtUtil.getUserId(token);
         // 设置线程属性值id
         UserContext.setUserId((userID));
+
+        if (!"GET".equalsIgnoreCase(request.getMethod())) {
+            User currentUser = userMapper.selectById(userID);
+            if (currentUser != null && currentUser.getStatus() != null && currentUser.getStatus() == 1) {
+                throw new BusinessException(ResultCode.PARAM_ERROR, "账号已被封禁，当前仅支持登录和查看内容");
+            }
+        }
         return true;
     }
 

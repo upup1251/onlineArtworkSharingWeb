@@ -4,6 +4,11 @@ import com.baomidou.mybatisplus.generator.FastAutoGenerator;
 import com.baomidou.mybatisplus.generator.engine.FreemarkerTemplateEngine;
 
 public class MpGenerator {
+/**
+ * 作用：处理main相关逻辑。
+ * 输入：args。
+ * 输出：无返回值。
+ */
     public static void main(String[] args) {
         // 使用 FastAutoGenerator 快速配置代码生成器
         FastAutoGenerator.create("jdbc:mysql://localhost:3306/art?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8", "root", "tianqi985")

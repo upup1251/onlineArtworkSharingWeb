@@ -19,7 +19,7 @@ import java.util.List;
  * @since 2026-02-23
  */
 @RestController
-@RequestMapping("/tag")
+@RequestMapping({"/tag", "/tags"})
 public class TagController {
 
     @Autowired
@@ -36,9 +36,16 @@ public class TagController {
 //        }
 //    }
 
+/**
+ * 作用：获取标签。
+ * 输入：name。
+ * 输出：统一结果对象。
+ */
     @GetMapping
-    public Result<List<Tag>> getTagByName(@RequestParam String name) {
-        List<Tag> tags = tagService.getTagByName(name);
+    public Result<List<Tag>> getTags(@RequestParam(required = false) String name) {
+        List<Tag> tags = (name == null || name.isBlank())
+                ? tagService.getAllTags()
+                : tagService.getTagByName(name);
         if (tags == null || tags.isEmpty()) {
             return Result.error(ResultCode.NO_RECORD_FOUND,"没有找到任何相关标签");
         } else {
@@ -46,11 +53,21 @@ public class TagController {
         }
     }
 
+/**
+ * 作用：新增标签。
+ * 输入：tag。
+ * 输出：统一结果对象。
+ */
     @PostMapping
     public Result<Long> addTag(@RequestBody Tag tag){
         return Result.success(tagService.addTag(tag));
     }
 
+/**
+ * 作用：新增标签use数量。
+ * 输入：id（主键ID）。
+ * 输出：统一结果对象。
+ */
     @PostMapping("/{id}")
     public  Result<String> addTagUseCount(@PathVariable Long id){
         tagService.addTagUseCount(id);

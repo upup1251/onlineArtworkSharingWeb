@@ -4,15 +4,65 @@ spring:
     username: root
     password: tianqi985
     driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3s
   application:
     name: OnlineAerSharingWebApplication
   servlet:
     multipart:
-      max-file-size: 100MB
-      max-request-size: 100MB
-mybatis-plus:
-  configuration:
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+      max-file-size: -1
+      max-request-size: -1
+#mybatis-plus:
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 path:
   avatar: /Users/upupup/project/java/avatarArt
   artwork-resource: /Users/upupup/project/java/artworkResource
+hot-score:
+  weights:
+    approve: 20
+    view: 1
+    like: 10
+    favorite: 12
+    comment: 8
+    comment-like: 3
+  ranking:
+    author-max-count: 2
+    fresh-days: 7
+    fresh-bonus-max: 15
+    default-window: all
+    windows: all,24h,7d,30d
+  view-cooldown-minutes: 30
+  cache:
+    enabled: true
+    ttl-minutes: 30
+latest-cache:
+  enabled: true
+  ttl-minutes: 10
+recommend:
+  weights:
+    liked-artwork: 5
+    favorite-artwork: 7
+    viewed-artwork: 2
+    followed-author: 8
+    same-author: 6
+    same-category: 4
+    same-tag: 3
+    hot-score-factor: 0.08
+    fresh-bonus-max: 10
+  max-view-history: 40
+  recalculate:
+    cron: 0 30 3 * * *
+  decay:
+    cron: 0 0 3 * * *
+    factor: 0.97
+    min-threshold: 0
+copyright:
+  preview-watermark:
+    platform: OnlineArt
+support-chat:
+  user-id: 0

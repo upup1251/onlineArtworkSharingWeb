@@ -1,10 +1,9 @@
 package com.upupup.onlineartsharingweb.service;
 
-import com.upupup.onlineartsharingweb.controller.ReportController;
-import com.upupup.onlineartsharingweb.pojo.Report;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.upupup.onlineartsharingweb.utils.Result;
-import org.springframework.web.bind.annotation.PostMapping;
+import com.upupup.onlineartsharingweb.dto.PageResult;
+import com.upupup.onlineartsharingweb.dto.ReportAdminDto;
+import com.upupup.onlineartsharingweb.pojo.Report;
 
 import java.util.List;
 
@@ -17,8 +16,15 @@ import java.util.List;
  * @since 2026-02-23
  */
 public interface IReportService extends IService<Report> {
-
-
     void postReport(Report report);
-    List<Report> getMyReports();
+
+    PageResult<Report> getMyReports(long page, long pageSize);
+
+    PageResult<ReportAdminDto> getReportsByStatus(Byte status, String keyword, Byte reasonType, long page, long pageSize);
+
+    Long getPendingReportCount();
+
+    void processReport(Long id, Byte status, Boolean rejectArtwork, Boolean deleteComment, Boolean banUser, String reason, String processRemark);
+
+    void undoProcess(Long id);
 }
