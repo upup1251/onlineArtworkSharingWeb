@@ -100,13 +100,6 @@ const routes = [
     name: 'ArtworkDetail',
     component: () => import('@/views/ArtworkDetail.vue'),
     meta: { requiresAuth: true, containedScroll: true },
-  },
-  // 测试专用
-  {
-    path: '/test',
-    name: 'Test',
-    component: () => import('@/views/test.vue'),
-     meta: { requiresAuth: true },
   }
 ]
 

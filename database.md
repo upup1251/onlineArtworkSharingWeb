@@ -20,7 +20,7 @@
 | follow_count        | INT | DEFAULT 0 | 关注数量 |
 | fan_count           | INT | DEFAULT 0 | 粉丝数量 |
 | like_received_count | INT | DEFAULT 0 | 获赞数量 |
-| favorite_count      | INT | DEFAULT 0 | 收藏作品数量 |
+| favorite_count      | INT | DEFAULT 0 | 作品被收藏数量 |
 | artwork_count | INT | DEFAULT 0 | 发布作品数量 |
 | is_deleted | TINYINT | DEFAULT 0 | 逻辑删除标记（0正常 / 1已删除）|
 
@@ -42,7 +42,7 @@ count：为提升系统性能，避免高频统计查询，系统在用户表中
 | copyright_type | TINYINT | DEFAULT 0 | 版权声明（0原创 / 1二创或临摹 / 2授权转载 / 3禁止商用） |
 | author_id    | BIGINT          | FK，NOT NULL | 作者用户ID |
 | category_id  | BIGINT          | FK        | 作品分类ID |
-| status       | TINYINT         | NOT NULL  | 审核状态（0待审 / 1通过 / 2驳回） |
+| status       | TINYINT         | NOT NULL  | 作品状态（0草稿 / 1待审核 / 2审核通过 / 3审核驳回） |
 | hot_score   | INT      | DEFAULT 0 | 作品综合热度值（用于热门排行与推荐） |
 | view_count   | INT             | DEFAULT 0 | 浏览次数 |
 | like_count   | INT             | DEFAULT 0 | 点赞数量（冗余字段） |
@@ -139,9 +139,8 @@ count：为提升系统性能，避免高频统计查询，系统在用户表中
 | user_id     | BIGINT   | FK，NOT NULL  | 评论用户ID |
 | content     | TEXT     | NOT NULL      | 评论内容 |
 | parent_id   | BIGINT   | DEFAULT 0     | 父评论ID（0表示一级评论） |
-| root_id | BIGINT | 根评论ID（用于楼中楼展示，同一棵评论树的 root_id 相同） |
-| like_count | INT | 该条评论的点赞统计（冗余字段） |
-| status      | TINYINT  | NOT NULL      | 评论状态（0正常 / 1删除） |
+| root_id | BIGINT | NULL | 根评论ID（用于楼中楼展示，同一棵评论树的 root_id 相同） |
+| like_count | INT | DEFAULT 0 | 该条评论的点赞统计（冗余字段） |
 | create_time | DATETIME | NOT NULL      | 评论时间 |
 | reply_count | INT | DEFAULT 0 | 回复数量（冗余字段） |
 | is_deleted | TINYINT | DEFAULT 0 | 逻辑删除标记（0正常 / 1已删除）|
@@ -191,6 +190,7 @@ count：为提升系统性能，避免高频统计查询，系统在用户表中
 | id | BIGINT | PK | 消息ID |
 | conversation_id | BIGINT | FK | 所属会话 |
 | sender_id | BIGINT | NOT NULL | 发送者 |
+| receiver_id | BIGINT | NOT NULL | 接收者 |
 | content | TEXT | NOT NULL | 消息内容 |
 | is_read | TINYINT | DEFAULT 0 | 是否已读 |
 | send_time | DATETIME | NOT NULL | 发送时间 |
@@ -218,8 +218,8 @@ count：为提升系统性能，避免高频统计查询，系统在用户表中
 | id | BIGINT | PK，自增 | 通知唯一标识 |
 | receiver_id | BIGINT | FK，NOT NULL | 接收者用户ID |
 | sender_id | BIGINT | DEFAULT 0 | 发送者ID（0表示系统通知） |
-| action_type | TINYINT | NOT NULL | 类型（1点赞 / 2收藏 / 3评论 / 4关注 / 5公告） |
-| target_type | TINYINT | NOT NULL | 关联对象类型（1作品 / 2评论 / 3用户） |
+| action_type | TINYINT | NOT NULL | 类型（1点赞 / 2收藏 / 3评论 / 4关注 / 5系统通知） |
+| target_type | TINYINT | NOT NULL | 关联对象类型（1作品 / 2评论 / 3用户 / 4系统） |
 | title | VARCHAR(100) | NULL | 通知标题 |
 | content | TEXT | NOT NULL | 通知正文内容 |
 | target_id | BIGINT | NULL | 关联对象ID（如关联的作品ID或评论ID） |
@@ -238,7 +238,7 @@ count：为提升系统性能，避免高频统计查询，系统在用户表中
 | id           | BIGINT   | PK，自增      | 审核记录唯一标识 |
 | artwork_id  | BIGINT   | FK，NOT NULL  | 被审核作品ID |
 | admin_id    | BIGINT   | FK，NOT NULL  | 审核管理员ID |
-| status | TINYINT | NOT NULL | 审核状态（0处理中 / 1通过 / 2 驳回） |
+| status | TINYINT | NOT NULL | 审核状态（1通过 / 2驳回） |
 | reason      | VARCHAR(255) | NULL      | 驳回原因说明 |
 | audit_time  | DATETIME | NOT NULL      | 审核时间 |
 
@@ -261,35 +261,3 @@ count：为提升系统性能，避免高频统计查询，系统在用户表中
 | process_remark | VARCHAR(255) | NULL | 管理员处理备注 |
 | processed_time | DATETIME | NULL | 举报处理时间 |
 | create_time | DATETIME | NOT NULL | 举报时间 |
-
-
-### 表名：user_login_log（用户登录日志表）
-
-| 字段名           | 数据类型      | 约束       | 说明                     |
-|------------------|---------------|------------|--------------------------|
-| id               | BIGINT        | PK         | 记录唯一标识             |
-| user_id          | BIGINT        | NOT NULL   | 用户ID                   |
-| login_ip         | VARCHAR(45)   | NOT NULL   | 登录IP地址               |
-| login_location   | VARCHAR(100)  | NULL       | 登录地理位置（省市）     |
-| device_info      | VARCHAR(255)  | NULL       | 设备及浏览器信息         |
-| login_time       | DATETIME      | NOT NULL   | 登录时间                 |
-
-## 五、性能索引建议
-
-针对当前项目的高频查询，建议补充以下索引：
-
-- `notification(receiver_id, action_type, create_time)`：通知列表与通知概览
-- `notification(receiver_id, is_read)`：未读数量统计
-- `audit_log(artwork_id, audit_time)`：作品最新审核记录与驳回原因查询
-- `artwork_like(user_id, artwork_id)`：点赞状态、批量点赞状态
-- `artwork_view(user_id, view_time)`：个人浏览记录
-- `comment(artwork_id, create_time)`：作品评论列表
-- `chat_conversation(user1_id, last_message_time)` 与 `chat_conversation(user2_id, last_message_time)`：会话列表
-- `chat_message(conversation_id, send_time)`：会话消息列表
-- `artwork(status, create_time)` 与 `artwork(status, hot_score, last_active_time)`：最新作品、热门作品、审核列表
-
-可直接执行：
-
-```bash
-mysql -uroot -ptianqi985 art < /Users/upupup/project/java/scripts/add_performance_indexes.sql
-```

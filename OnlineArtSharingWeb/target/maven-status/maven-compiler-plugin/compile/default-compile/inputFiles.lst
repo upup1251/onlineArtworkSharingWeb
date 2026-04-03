@@ -5,7 +5,6 @@
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/ArtworkController.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/ArtworkFavoriteController.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/ArtworkLikeController.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/ArtworkResourceController.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/ArtworkTagController.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/ArtworkViewController.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/AuditLogController.java
@@ -19,7 +18,6 @@
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/TagController.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/UserController.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/UserFollowController.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/controller/UserLoginLogController.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/dto/AdminDashboardDto.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/dto/AdminPendingArtworkDto.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/dto/AdminPendingReportDto.java
@@ -45,7 +43,6 @@
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/except/ExceptionResponseWriter.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/except/ExceptionStatusResolver.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/except/GlobalExceptionHandler.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/interceptor/JwtInterceptor.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/mapper/ArtworkFavoriteMapper.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/mapper/ArtworkLikeMapper.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/mapper/ArtworkMapper.java
@@ -62,7 +59,6 @@
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/mapper/ReportMapper.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/mapper/TagMapper.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/mapper/UserFollowMapper.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/mapper/UserLoginLogMapper.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/mapper/UserMapper.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/pojo/Artwork.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/pojo/ArtworkFavorite.java
@@ -81,7 +77,6 @@
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/pojo/Tag.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/pojo/User.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/pojo/UserFollow.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/pojo/UserLoginLog.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/security/AuthenticatedUser.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/security/JwtAuthenticationFilter.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/security/RestAccessDeniedHandler.java
@@ -91,7 +86,6 @@
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IAdminDashboardService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IArtworkFavoriteService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IArtworkLikeService.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IArtworkResourceService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IArtworkService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IArtworkTagService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IArtworkViewService.java
@@ -105,12 +99,10 @@
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IReportService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/ITagService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IUserFollowService.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IUserLoginLogService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/IUserService.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/AdminDashboardServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/ArtworkFavoriteServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/ArtworkLikeServiceImpl.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/ArtworkResourceServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/ArtworkServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/ArtworkTagServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/ArtworkViewServiceImpl.java
@@ -124,11 +116,9 @@
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/ReportServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/TagServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/UserFollowServiceImpl.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/UserLoginLogServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/service/impl/UserServiceImpl.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/task/ArtworkHotScoreDecayTask.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/task/ArtworkHotScoreRecalculateTask.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/utils/JwtUtil.java
-/Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/utils/MpGenerator.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/utils/Result.java
 /Users/upupup/project/java/OnlineArtSharingWeb/src/main/java/com/upupup/onlineartsharingweb/utils/UserContext.java
